@@ -14,15 +14,15 @@
 
 **Use spaces, not tabs.** You may have the habit to use tabs, but for the sake of our other coders, please use spaces. 4 spaces goes into a tab.
 
-**Explicit if possible, not implicit**
+**Explicit if possible, not implicit.** Make what the code does _known_. We should know what the code does, not have to guess what the code does. This is a mix of naming the file correctly, naming the function and variables correctly, and commenting your code.
 
 **Use spaces between commas.** While the comma _is_ a separator, using a space helps distinguish that even more. The code should be readable as easily as possible. An example of this is `do_player_draw(IsPlayerMoving, PlayerHealth)`, where you can see the space is followed by a comma.
 
-**Use constant variables wherever possible.**
+**Use constant variables wherever possible.** If the value of your variable will not change, use a constant. This allows the compiler to save resources because it knows the variable will not change. This is useful to both the programmer and the compiler. The programmer has a nice variable, `PlayerBaseMoveSpeed` for reference and the compiler knows `PlayerBaseMoveSpeed` will never change. The compiler can take `PlayerPositionX += PlayerBaseMoveSpeed` and change it to `PlayerPositionX += 2` without any worries, it knows `PlayerBaseMoveSpeed` will never be anything but 2.
 
-**Avoid manual looping**
+**Avoid manual looping.** Don't decide to loop while in the loop, make your loop know why it's looping. The compiler should know why you are looping from your `for` statement. For example, `for Player in PlayersInGame:` should be used, not `while true: do_something() if PlayersInGameRemaining < 0: else: return true`. The wrong code looks bad and reads bad. You can't tell what it's doing until you do a scavenger hunt to find all the things it uses just to decide to loop.
 
-**Pure functions if possible.**
+**Pure functions if possible.** Your function should return a predictable result. If I input variable `X` and `Y` twice, and variables `X` and `Y` never change, I should get the same result.
 
 ## Lua Specifics
 
