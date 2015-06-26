@@ -14,7 +14,7 @@
 
 **Use spaces, not tabs.** You may have the habit to use tabs, but for the sake of our other coders, please use spaces. 4 spaces goes into a tab.
 
-Explicit if possible, not implicit
+**Explicit if possible, not implicit**
 
 **Use spaces between commas.** While the comma _is_ a separator, using a space helps distinguish that even more. The code should be readable as easily as possible. An example of this is `do_player_draw(IsPlayerMoving, PlayerHealth)`, where you can see the space is followed by a comma.
 
