@@ -32,7 +32,7 @@ Explicit if possible, not implicit
 
 **Use descriptive commit messages.** We should be able to get the gist of what you did in a sentence or two.
 
-If you want to make a change to the code **fork it**. This way the main code is clean for users to grab from at all times. Submit a pull request when you are done with your changes.
+**If you want to make a change to the code fork it.** This way the main code is clean for users to grab from at all times. Submit a pull request when you are done with your changes.
 
 **Please do not directly commit to this repo.** All things should be done with forks for consistency and so quality can be checked.
 
