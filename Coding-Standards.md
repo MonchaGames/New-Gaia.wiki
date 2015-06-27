@@ -1,14 +1,14 @@
 ## General Code Rules
 
-**There should be no more than 70 characters on one line.** Most text editors can show a line at 70 characters if you look in the settings.
+**There should be no more than 70 characters on one line.** No one wants to scroll horizontally to see what you wrote. Most text editors can show a line at 70 characters if you look in the settings.
 
 **Use CaseShift for class names.** This makes all the names consistent and more contrasted with other code. This allows people to see we are accessing code from other areas.
 
 **Use snake_case for function and variable names.** This makes all the function and variable names consistent. Consistency allows for easier reading and happy coders. c:
 
-**Do not use global variables.** This is just cheating. Pass the variables along in your functions.
+**Do not use global variables.** The less implicit mutating of global state, the better. Globals get very messy, very quickly. Pass the variables along in your functions.
 
-**Always import dependencies.** Do not trust that something will have already been imported. If the import is necessary for the code to run, import it.
+**Always import dependencies.** You should be able to look at your file and tell immediately every dependency that it has. If the import is necessary for the code to run, import it.
 
 **Group related code, separate new ideas.** A coder should be able to tell at a glance that a block of code does one idea, such as move the player and render it. The next block would be separated with a blank line to show it's doing a new job.
 
@@ -20,13 +20,25 @@
 
 **Use constant variables wherever possible.** If the value of your variable will not change, use a constant. This allows the compiler to save resources because it knows the variable will not change. This is useful to both the programmer and the compiler. The programmer has a nice variable, `PlayerBaseMoveSpeed` for reference and the compiler knows `PlayerBaseMoveSpeed` will never change. The compiler can take `PlayerPositionX += PlayerBaseMoveSpeed` and change it to `PlayerPositionX += 2` without any worries, it knows `PlayerBaseMoveSpeed` will never be anything but 2.
 
-**Avoid manual looping.** Don't decide to loop while in the loop, make your loop know why it's looping. The compiler should know why you are looping from your `for` statement. For example, `for Player in PlayersInGame:` should be used, not `while true: do_something() if PlayersInGameRemaining < 0: else: return true`. The wrong code looks bad and reads bad. You can't tell what it's doing until you do a scavenger hunt to find all the things it uses just to decide to loop.
+**Avoid manual looping.** If possible, do not use manual loops. i.e,
 
-**Pure functions if possible.** Your function should return a predictable result. If I input variable `X` and `Y` twice, and variables `X` and `Y` never change, I should get the same result.
+    for k, v in pairs(table) do
+         v:do_stuff()
+    end
+
+over
+
+    for i=1, #table do
+        table[i]:do_stuff()
+    end
+
+It's less thinking and overhead for the programmer, which means less mistakes.
+
+**Pure functions if possible.** We're not writing in Haskell, we don't expect everything to be pure. Games are a simulation, and mutation and OO pair very closely with how we think of simulations. However, if you can, make a function pure.
 
 ## Lua Specifics
 
-**Variables should stay local.** We don't need `IsPlayer1Moving`, `IsPlayer2Moving`, `IsPlayer3Moving`, etc... visible for everything. Besides, if you see `IsPlayer2Moving` or similar, you should be worrying that your code does not conform to the standards.
+**Variables should stay local.** Because Lua has closures, and variables are automatically declared to be global for their scope, write local before variables which will be only used in the scope.
 
 ## Git stuff
 
