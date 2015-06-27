@@ -2,9 +2,9 @@
 
 **There should be no more than 70 characters on one line.** Most text editors can show a line at 70 characters if you look in the settings.
 
-**Use CaseShift for variable names.** This makes all the names consistent and easier to tell what is going on. An example would be `IsPlayerMoving == True`, the variable was written with each word capitalized.
+**Use CaseShift for class names.** This makes all the names consistent and more contrasted with other code. This allows people to see we are accessing code from other areas.
 
-**Use snake_case for function names.** This makes all the function names consistent and different from variable names. An example would be `do_player_draw(IsPlayerMoving)`, the function was written with underscores between each word.
+**Use snake_case for function and variable names.** This makes all the function and variable names consistent. Consistency allows for easier reading and happy coders. c:
 
 **Do not use global variables.** This is just cheating. Pass the variables along in your functions.
 
